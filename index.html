@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odontología Vicente López · Turnos por WhatsApp</title>
+<meta name="description" content="Consultorio odontológico en Av. Maipú 1595, Vicente López. Pedí tu turno online por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#0f766e;--teal2:#14b8a6;--menta:#e6f6f3;--cielo:#f3fbfa;--tinta:#0f1f24;--gris:#5b6b70;--wa:#25d366;--borde:#d6ebe7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  button,input,select{font-family:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal2),var(--teal));z-index:60}
+  .demo-bar{background:var(--tinta);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+  .demo-bar b{color:#7ee8da}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s}
+  nav.scrolled{border-color:var(--borde);box-shadow:0 6px 20px rgba(15,118,110,.06)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+  .logo svg{width:34px;height:34px}
+  .nav-links{display:flex;gap:24px;font-weight:600;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--gris);transition:color .2s}
+  .nav-links a:hover{color:var(--teal)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s, background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,118,110,.2)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-wa{background:var(--wa);color:#063b1b}
+  .btn-line{background:#fff;color:var(--teal);border:1.5px solid var(--borde)}
+  .btn-sm{padding:10px 16px;font-size:14px;border-radius:12px}
+
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--cielo),#fff)}
+  .bubbles span{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(20,184,166,.18));border:1px solid rgba(20,184,166,.25);animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-110vh) translateX(30px)}}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}.hero-art{max-width:300px;margin:0 auto;order:-1}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--borde);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:20px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+  .dot.off{background:#ef4444;animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .hero h1{font-size:clamp(38px,6.4vw,66px);font-weight:800;margin-bottom:18px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:var(--gris);max-width:32em;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .trust b{display:block;font-size:30px;color:var(--teal);line-height:1}
+  .trust span{font-size:13px;color:var(--gris)}
+  .hero-art{position:relative}
+  .hero-art .tooth{width:100%;height:auto;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(15,118,110,.25))}
+  @keyframes bob{50%{transform:translateY(-14px) rotate(-2deg)}}
+  .spark{position:absolute;width:22px;height:22px;animation:twinkle 2.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+  .float-card{position:absolute;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 14px 30px rgba(15,118,110,.12);display:flex;gap:8px;align-items:center;animation:bob 6s ease-in-out infinite}
+
+  section{padding:84px 0}
+  .kicker{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:12px}
+  .sub{color:var(--gris);font-size:17px;max-width:38em;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s, transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+  .marquee{background:var(--teal);color:#fff;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-block;padding:13px 0;animation:marq 30s linear infinite;font-weight:700;font-size:17px}
+  .marquee span{margin:0 20px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  .need{background:var(--menta);border-radius:28px;padding:36px}
+  .need-opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .opt{padding:12px 16px;border-radius:14px;border:1.5px solid var(--borde);background:#fff;font-weight:600;cursor:pointer;transition:all .15s;font-size:15px}
+  .opt:hover{border-color:var(--teal2)}
+  .opt.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .answer{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--borde);display:none;animation:pop .4s both}
+  .answer.show{display:block}
+  .answer h3{font-size:22px;margin-bottom:6px}
+  .answer p{color:var(--gris);margin-bottom:14px}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:24px;transition:transform .2s, box-shadow .2s;cursor:pointer;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(15,118,110,.12)}
+  .card .ic{width:52px;height:52px;border-radius:14px;background:var(--menta);display:grid;place-items:center;font-size:26px;margin-bottom:14px;transition:transform .3s}
+  .card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{color:var(--gris);font-size:14.5px}
+  .card .more{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .card.open .more{max-height:200px}
+  .card .more div{padding-top:12px;font-size:14px;color:var(--tinta)}
+  .card .more button{margin-top:12px}
+  .card .plus{position:absolute;top:22px;right:22px;width:28px;height:28px;border-radius:50%;background:var(--menta);display:grid;place-items:center;font-weight:800;color:var(--teal);transition:transform .3s}
+  .card.open .plus{transform:rotate(45deg)}
+
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:700px){.team{grid-template-columns:1fr}}
+  .doc{display:flex;gap:18px;align-items:center;background:var(--cielo);border:1px solid var(--borde);border-radius:22px;padding:22px}
+  .avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;flex-shrink:0}
+  .doc h3{font-size:20px}
+  .doc p{color:var(--gris);font-size:14.5px}
+  .quotes{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.quotes{grid-template-columns:1fr}}
+  .q{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:18px;font-size:15px}
+  .q b{display:block;color:var(--teal);margin-bottom:4px;font-size:14px}
+
+  .os{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .os input{flex:1;min-width:220px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--borde);font-size:16px}
+  .os input:focus{outline:none;border-color:var(--teal2)}
+  .os-res{font-weight:600;min-height:28px;margin-bottom:12px}
+  .os-res.ok{color:#15803d}.os-res.no{color:#b45309}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 12px;border-radius:99px;background:var(--menta);font-size:14px;font-weight:600;color:var(--teal);transition:all .2s}
+  .chip.hit{background:var(--teal);color:#fff;transform:scale(1.06)}
+
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--tinta);color:#fff;border-radius:30px;padding:36px}
+  @media(max-width:860px){.booking{grid-template-columns:1fr;padding:24px}}
+  .booking > div{min-width:0}
+  .booking h2{color:#fff}
+  .booking .sub{color:#b9c9cc}
+  .step{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7ee8da;margin:18px 0 10px}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .day{flex:0 0 auto;width:64px;padding:10px 0;border-radius:14px;border:1.5px solid #2b4148;background:#16292f;color:#fff;text-align:center;cursor:pointer;transition:all .15s}
+  .day small{display:block;font-size:11px;opacity:.7;text-transform:uppercase}
+  .day b{font-size:20px}
+  .day.on{background:var(--teal2);border-color:var(--teal2);color:var(--tinta)}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .time{padding:10px 0;border-radius:12px;border:1.5px solid #2b4148;background:#16292f;color:#fff;cursor:pointer;font-weight:600;transition:all .15s}
+  .time.on{background:var(--teal2);border-color:var(--teal2);color:var(--tinta)}
+  .booking select,.booking input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #2b4148;background:#16292f;color:#fff;font-size:15px;margin-bottom:10px}
+  .summary{background:#16292f;border:1px dashed #2b4148;border-radius:16px;padding:16px;margin:12px 0 16px;font-size:15px;min-height:56px}
+  .summary b{color:#7ee8da}
+
+  .faq details{border-bottom:1px solid var(--borde);padding:18px 0}
+  .faq summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1;transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{color:var(--gris);margin-top:10px;animation:pop .35s both}
+
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:26px}
+  @media(max-width:860px){.info{grid-template-columns:1fr}}
+  .box{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:26px}
+  .status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;margin-bottom:16px}
+  .status.si{background:#dcfce7;color:#166534}.status.no{background:#fee2e2;color:#991b1b}
+  .status b{display:block}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:9px 0;border-bottom:1px dashed var(--borde)}
+  .hours td:last-child{text-align:right;font-weight:600}
+  .hours tr.today td{color:var(--teal);font-weight:800}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--borde);min-height:360px}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+
+  footer{background:var(--tinta);color:#a9bbbf;font-size:14px;padding:30px 0 100px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+  .fab{position:fixed;right:18px;bottom:18px;z-index:45;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2s infinite}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  .toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-30px);opacity:0;z-index:70;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:all .3s;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo-bar"><b>Demo de propuesta</b> · Página de ejemplo hecha para Odontología Vicente López. Tratamientos, obras sociales y textos son de muestra.</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#0f766e"/><path d="M20 18c5-3 9 0 12 0s7-3 12 0c5 3 4 12 1 18-2 4-2 12-6 12-3 0-3-8-7-8s-4 8-7 8c-4 0-4-8-6-12-3-6-4-15 1-18z" fill="#fff"/></svg>
+      Odontología VL
+    </a>
+    <div class="nav-links">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#turnos">Turnos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#turnos" class="btn btn-teal btn-sm">Pedir turno</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bubbles" id="bubbles"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot" id="heroDot"></span><span id="heroStatus">Vicente López</span></span>
+      <h1>Tu sonrisa, en <em>buenas manos</em>.</h1>
+      <p class="lead">Odontología integral en Av. Maipú 1595, Vicente López. Te explicamos cada paso, sin apuro y sin sorpresas. Pedí tu turno en un minuto.</p>
+      <div class="btns">
+        <a href="#turnos" class="btn btn-teal">📅 Pedir turno</a>
+        <a href="#necesito" class="btn btn-line">¿Qué tratamiento necesito?</a>
+      </div>
+      <div class="trust">
+        <div><b data-count="4.8" data-dec="1">0</b><span>puntaje en Google</span></div>
+        <div><b data-count="50" data-plus="+">0</b><span>reseñas de pacientes</span></div>
+        <div><b data-count="5">0</b><span>días de atención</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="tooth" viewBox="0 0 300 320">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9f2ee"/></linearGradient></defs>
+        <circle cx="150" cy="160" r="140" fill="#e6f6f3"/>
+        <path d="M78 70c28-20 52-6 72-6s44-14 72 6c30 22 22 78 6 112-10 22-12 82-38 82-20 0-18-58-40-58s-20 58-40 58c-26 0-28-60-38-82-16-34-24-90 6-112z" fill="url(#tg)" stroke="#0f766e" stroke-width="5"/>
+        <path d="M104 92c10-8 22-8 30-2" stroke="#14b8a6" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>
+        <circle cx="122" cy="140" r="8" fill="#0f1f24"/><circle cx="178" cy="140" r="8" fill="#0f1f24"/>
+        <path d="M126 168q24 22 48 0" stroke="#0f1f24" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="106" cy="160" r="9" fill="#fda4af" opacity=".6"/><circle cx="194" cy="160" r="9" fill="#fda4af" opacity=".6"/>
+      </svg>
+      <svg class="spark" style="top:8%;left:10%" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#14b8a6"/></svg>
+      <svg class="spark" style="top:20%;right:6%;animation-delay:.8s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#5eead4"/></svg>
+      <svg class="spark" style="bottom:16%;left:4%;animation-delay:1.6s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#0f766e"/></svg>
+      <div class="float-card" style="bottom:8%;right:0">⭐ 4,8 en Google</div>
+      <div class="float-card" style="top:6%;right:18%;animation-delay:1s">✅ Turnos esta semana</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="marq"></div></div>
+
+<section id="necesito">
+  <div class="wrap">
+    <div class="need reveal">
+      <div class="kicker">Orientación rápida</div>
+      <h2>¿Qué te pasa?</h2>
+      <p class="sub">Tocá lo que más se parece a tu caso y te decimos qué turno pedir.</p>
+      <div class="need-opts" id="needOpts"></div>
+      <div class="answer" id="needAns"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tratamientos" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker reveal">Tratamientos</div>
+    <h2 class="reveal d1">Todo lo que tu boca necesita</h2>
+    <p class="sub reveal d2">Tocá cada tratamiento para ver de qué se trata.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="equipo" style="background:var(--cielo)">
+  <div class="wrap">
+    <div class="kicker reveal">El equipo</div>
+    <h2 class="reveal d1">Profesionales que te explican todo</h2>
+    <p class="sub reveal d2">Lo que más destacan nuestros pacientes en Google: la paciencia, el detalle y que siempre hay turno.</p>
+    <div class="team">
+      <div class="doc reveal"><div class="avatar">M</div><div><h3>Dr. Maxi</h3><p>Odontología general y rehabilitación. Prolijo y meticuloso en cada tratamiento.</p></div></div>
+      <div class="doc reveal d1"><div class="avatar">D</div><div><h3>Dra. Dolores</h3><p>Odontología general y prevención. Explica cada paso con calma y dedicación.</p></div></div>
+    </div>
+    <div class="quotes">
+      <div class="q reveal"><b>⭐ Lo que dicen</b>Explican todo en detalle y se toman el tiempo con cada paciente.</div>
+      <div class="q reveal d1"><b>⭐ Lo que dicen</b>Siempre hay turnos disponibles y te atienden rápido.</div>
+      <div class="q reveal d2"><b>⭐ Lo que dicen</b>Profesionalismo y calidez: pacientes que vuelven hace años.</div>
+    </div>
+    <p style="margin-top:18px"><a class="btn btn-line btn-sm" href="https://www.google.com/maps/search/?api=1&query=Odontolog%C3%ADa+Vicente+L%C3%B3pez+Av.+Maip%C3%BA+1595" target="_blank" rel="noopener">Ver las reseñas en Google ↗</a></p>
+  </div>
+</section>
+
+<section id="obras">
+  <div class="wrap">
+    <div class="kicker reveal">Coberturas</div>
+    <h2 class="reveal d1">¿Atienden con mi obra social?</h2>
+    <p class="sub reveal d2">Escribí tu prepaga u obra social y fijate al instante.</p>
+    <div class="os reveal"><input id="osInput" placeholder="Ej: OSDE, Swiss Medical, Galeno..." autocomplete="off"></div>
+    <div class="os-res" id="osRes"></div>
+    <div class="chips reveal" id="osChips"></div>
+  </div>
+</section>
+
+<section id="turnos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="booking reveal">
+      <div>
+        <div class="kicker" style="color:#7ee8da">Turnos online</div>
+        <h2>Reservá en 3 toques</h2>
+        <p class="sub">Elegí día, horario y motivo. Te confirmamos por WhatsApp.</p>
+        <div class="step">1 · Día</div>
+        <div class="days" id="days"></div>
+        <div class="step">2 · Horario</div>
+        <div class="times" id="times"></div>
+      </div>
+      <div>
+        <div class="step">3 · Tus datos</div>
+        <select id="motivo"></select>
+        <input id="nombre" placeholder="Nombre y apellido">
+        <input id="cobertura" placeholder="Obra social / prepaga (opcional)">
+        <div class="summary" id="summary">Elegí un día y un horario.</div>
+        <button class="btn btn-wa" id="reservar" style="width:100%">Solicitar turno por WhatsApp</button>
+        <p style="font-size:12px;color:#8fa3a7;margin-top:10px">El turno queda confirmado cuando el consultorio te responde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker reveal">Preguntas frecuentes</div>
+    <h2 class="reveal d1">Antes de venir</h2>
+    <div class="faq reveal d2" id="faqList"></div>
+  </div>
+</section>
+
+<section id="contacto" style="background:var(--cielo)">
+  <div class="wrap">
+    <div class="kicker reveal">Contacto</div>
+    <h2 class="reveal d1">Horarios y cómo llegar</h2>
+    <div class="info">
+      <div class="box reveal">
+        <div class="status" id="status"></div>
+        <table class="hours" id="hours"></table>
+        <p style="margin-top:16px">📍 <b>Av. Maipú 1595, piso 22 E, Vicente López</b><br>📞 <a href="tel:+541164711881">11 6471-1881</a></p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn btn-wa btn-sm" data-wa="Hola! Quería hacer una consulta." href="#">WhatsApp</a>
+          <a class="btn btn-teal btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Maip%C3%BA+1595+Vicente+L%C3%B3pez" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Av.%20Maip%C3%BA%201595%2C%20Vicente%20L%C3%B3pez&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Odontología Vicente López · Av. Maipú 1595</span>
+    <span>Demo diseñada por <b>[Tu nombre]</b></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hola! Quería pedir un turno." href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 7L3 29l6.6-2.2c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.3 1.3-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.8 4.8-10.5 10.7-10.5s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1z"/></svg>
+</a>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ⚠️ Confirmar con el consultorio que este número tenga WhatsApp
+  const WA = "5491164711881";
+  const $ = id => document.getElementById(id);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  let toastT;
+  function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),1800); }
+
+  /* ---------- Tratamientos ---------- */
+  const TRAT = [
+    {ic:"🪥", n:"Limpieza y control", d:"Chequeo completo y limpieza profesional.", m:"Recomendado cada 6 meses. Incluye revisión, limpieza de sarro y consejos de cuidado en casa."},
+    {ic:"✨", n:"Blanqueamiento", d:"Dientes más blancos de forma segura.", m:"Primero evaluamos tus dientes y encías. Después elegimos el método que mejor te queda."},
+    {ic:"🦷", n:"Arreglos y caries", d:"Restauraciones del color del diente.", m:"Tratamos la caries a tiempo para evitar que avance. Materiales estéticos que no se notan."},
+    {ic:"🔩", n:"Implantes", d:"Reemplazo fijo de piezas perdidas.", m:"Planificamos cada caso con estudios previos y te explicamos todas las etapas y tiempos."},
+    {ic:"😁", n:"Ortodoncia", d:"Alineación para chicos y adultos.", m:"Evaluamos tu mordida y te contamos las opciones: brackets o alineadores."},
+    {ic:"🚨", n:"Urgencias", d:"Dolor, golpes o una pieza rota.", m:"Escribinos por WhatsApp y te buscamos un lugar lo antes posible."}
+  ];
+  $("grid").innerHTML = TRAT.map((t,i)=>`
+    <div class="card reveal" data-i="${i}">
+      <span class="plus">+</span>
+      <div class="ic">${t.ic}</div><h3>${t.n}</h3><p>${t.d}</p>
+      <div class="more"><div>${t.m}<br><button class="btn btn-teal btn-sm" data-turno="${t.n}">Pedir turno para esto</button></div></div>
+    </div>`).join("");
+  $("grid").addEventListener("click", e=>{
+    const b = e.target.closest("[data-turno]");
+    if(b){ e.stopPropagation(); setMotivo(b.dataset.turno); return; }
+    const c = e.target.closest(".card"); if(!c) return;
+    const was = c.classList.contains("open");
+    document.querySelectorAll(".card.open").forEach(x=>x.classList.remove("open"));
+    if(!was) c.classList.add("open");
+  });
+
+  /* ---------- ¿Qué necesito? ---------- */
+  const NEED = [
+    {o:"😣 Me duele una muela", t:"Urgencias", a:"Pedí un turno de urgencia", p:"Si el dolor es fuerte o tenés hinchazón, escribinos ya por WhatsApp y te buscamos lugar lo antes posible."},
+    {o:"🗓️ Hace mucho no voy", t:"Limpieza y control", a:"Arrancá con un control y limpieza", p:"Revisamos todo, hacemos la limpieza y te contamos si hace falta algo más. Sin apuro."},
+    {o:"✨ Quiero dientes más blancos", t:"Blanqueamiento", a:"Consulta de blanqueamiento", p:"Primero vemos que tus dientes y encías estén sanos y después elegimos el método."},
+    {o:"🦷 Me falta una pieza", t:"Implantes", a:"Consulta de implantes", p:"Evaluamos tu caso y te explicamos opciones, etapas y tiempos antes de empezar."},
+    {o:"😬 Tengo los dientes torcidos", t:"Ortodoncia", a:"Consulta de ortodoncia", p:"Vemos tu mordida y te mostramos las alternativas para chicos y adultos."}
+  ];
+  $("needOpts").innerHTML = NEED.map((n,i)=>`<button class="opt" data-i="${i}">${n.o}</button>`).join("");
+  $("needOpts").addEventListener("click", e=>{
+    const b = e.target.closest(".opt"); if(!b) return;
+    document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const n = NEED[b.dataset.i], ans = $("needAns");
+    ans.classList.remove("show"); void ans.offsetWidth;
+    ans.innerHTML = `<h3>👉 ${n.a}</h3><p>${n.p}</p><button class="btn btn-teal btn-sm" data-go="${n.t}">Reservar este turno</button>`;
+    ans.classList.add("show");
+  });
+  $("needAns").addEventListener("click", e=>{ const b=e.target.closest("[data-go]"); if(b) setMotivo(b.dataset.go); });
+
+  /* ---------- Obras sociales ---------- */
+  const OS = ["OSDE","Swiss Medical","Galeno","Medifé","OMINT","Sancor Salud","Hospital Italiano","Accord Salud"];
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  $("osChips").innerHTML = OS.map(o=>`<span class="chip">${o}</span>`).join("") + `<span class="chip" style="background:#fff;border:1px dashed var(--borde)">+ particulares</span>`;
+  $("osInput").addEventListener("input", e=>{
+    const v = norm(e.target.value), chips = document.querySelectorAll("#osChips .chip"), res = $("osRes");
+    let hit = null;
+    chips.forEach((c,i)=>{ const m = v.length>=2 && i<OS.length && norm(OS[i]).includes(v); c.classList.toggle("hit", m); if(m && !hit) hit = OS[i]; });
+    if(v.length<2){ res.textContent=""; res.className="os-res"; return; }
+    if(hit){ res.textContent = `✅ Sí, atendemos con ${hit}.`; res.className="os-res ok"; }
+    else { res.textContent = "🤔 No la tenemos en la lista. Escribinos y te confirmamos, también atendemos particulares."; res.className="os-res no"; }
+  });
+
+  /* ---------- Turnos ---------- */
+  const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const DIAS_L = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const HORAS = ["09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"];
+  let selDay = null, selTime = null;
+  const nowBA = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"}));
+  const opts = [];
+  { const d = nowBA(); d.setHours(0,0,0,0); while(opts.length<10){ d.setDate(d.getDate()+1); if(d.getDay()>=1 && d.getDay()<=5) opts.push(new Date(d)); } }
+  $("days").innerHTML = opts.map((d,i)=>`<button class="day" data-i="${i}"><small>${DIAS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()]}</small></button>`).join("");
+  $("motivo").innerHTML = ["Primera consulta","Limpieza y control","Urgencias","Blanqueamiento","Arreglos y caries","Implantes","Ortodoncia"].map(m=>`<option>${m}</option>`).join("");
+  function renderTimes(){
+    // Demo: algunos horarios aparecen ocupados de forma aleatoria pero fija por día
+    const seed = selDay===null ? 0 : opts[selDay].getDate();
+    $("times").innerHTML = HORAS.map((h,i)=>{
+      const busy = selDay!==null && ((seed*7 + i*3) % 5 === 0);
+      return `<button class="time ${selTime===h?"on":""}" data-h="${h}" ${busy||selDay===null?"disabled style=\"opacity:.35;cursor:not-allowed\"":""}>${h}</button>`;
+    }).join("");
+  }
+  $("days").addEventListener("click", e=>{
+    const b = e.target.closest(".day"); if(!b) return;
+    document.querySelectorAll(".day").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    selDay = +b.dataset.i; selTime = null; renderTimes(); summary();
+  });
+  $("times").addEventListener("click", e=>{
+    const b = e.target.closest(".time"); if(!b || b.disabled) return;
+    selTime = b.dataset.h; renderTimes(); summary();
+  });
+  ["motivo","nombre","cobertura"].forEach(id=>$(id).addEventListener("input", summary));
+  function fecha(){ const d = opts[selDay]; return `${DIAS_L[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; }
+  function summary(){
+    $("summary").innerHTML = selDay===null ? "Elegí un día y un horario." :
+      `📅 <b>${fecha()}</b>${selTime?` a las <b>${selTime}</b>`:" · elegí un horario"}<br>🦷 ${$("motivo").value}${$("nombre").value?`<br>👤 ${$("nombre").value}`:""}`;
+  }
+  function setMotivo(m){
+    $("motivo").value = m; summary();
+    $("turnos").scrollIntoView({behavior: reduceMotion?"auto":"smooth"});
+    toast("Motivo elegido: " + m);
+  }
+  $("reservar").onclick = ()=>{
+    if(selDay===null || !selTime){ toast("Elegí un día y un horario 📅"); return; }
+    let msg = `Hola! Quiero solicitar un turno:\n\n📅 ${fecha()} a las ${selTime}\n🦷 Motivo: ${$("motivo").value}`;
+    if($("nombre").value.trim()) msg += `\n👤 ${$("nombre").value.trim()}`;
+    if($("cobertura").value.trim()) msg += `\n💳 ${$("cobertura").value.trim()}`;
+    window.open(waLink(msg), "_blank");
+  };
+  renderTimes();
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    ["¿Atienden urgencias?","Sí. Escribinos por WhatsApp contando qué te pasa y te buscamos un lugar lo antes posible."],
+    ["¿Cuánto dura la primera consulta?","Entre 30 y 45 minutos. Revisamos todo y te explicamos el plan de tratamiento con tiempos y costos."],
+    ["¿Atienden chicos?","Sí, atendemos a toda la familia."],
+    ["¿Puedo pagar en cuotas?","Consultanos por WhatsApp las formas de pago disponibles para cada tratamiento."],
+    ["¿Dónde estacionar?","Estamos sobre Av. Maipú 1595. Hay estacionamiento en la zona y varias líneas de colectivo por la avenida."]
+  ];
+  $("faqList").innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+  $("faqList").addEventListener("toggle", e=>{ if(e.target.open) document.querySelectorAll("#faqList details").forEach(d=>{ if(d!==e.target) d.open=false; }); }, true);
+
+  /* ---------- Horarios en vivo ---------- */
+  const H = {0:[],1:[[540,1140]],2:[[540,1140]],3:[[540,1140]],4:[[540,1140]],5:[[540,1140]],6:[]};
+  const NOMBRES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const hhmm = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+  const dur = m => m>=60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m} min`;
+  function renderHours(){
+    const n = nowBA(), d = n.getDay(), m = n.getHours()*60+n.getMinutes();
+    $("hours").innerHTML = [1,2,3,4,5,6,0].map(i=>{
+      const r = H[i]; const txt = r.length ? r.map(x=>`${hhmm(x[0])} – ${hhmm(x[1])}`).join(", ") : "Cerrado";
+      return `<tr class="${i===d?"today":""}"><td>${NOMBRES[i]}${i===d?" (hoy)":""}</td><td>${txt}</td></tr>`;
+    }).join("");
+    const cur = H[d].find(x=>m>=x[0] && m<x[1]);
+    if(cur){
+      $("status").className="status si"; $("status").innerHTML=`<span style="font-size:24px">🟢</span><div><b>Atendiendo ahora</b>Cierra en ${dur(cur[1]-m)}</div>`;
+      $("heroDot").classList.remove("off"); $("heroStatus").textContent="Atendiendo ahora · Vicente López";
+    } else {
+      let msg=""; const later = H[d].find(x=>x[0]>m);
+      if(later) msg = `Abre hoy a las ${hhmm(later[0])}`;
+      else { for(let k=1;k<=7;k++){ const dd=(d+k)%7; if(H[dd].length){ msg=`Abre ${k===1?"mañana":"el "+NOMBRES[dd].toLowerCase()} a las ${hhmm(H[dd][0][0])}`; break; } } }
+      $("status").className="status no"; $("status").innerHTML=`<span style="font-size:24px">🔴</span><div><b>Cerrado ahora</b>${msg}. Igual podés pedir turno online.</div>`;
+      $("heroDot").classList.add("off"); $("heroStatus").textContent="Cerrado · " + msg;
+    }
+  }
+  renderHours(); setInterval(renderHours, 60000);
+
+  /* ---------- WhatsApp ---------- */
+  document.querySelectorAll("[data-wa]").forEach(a=>{ a.href = waLink(a.dataset.wa); a.target="_blank"; a.rel="noopener"; });
+
+  /* ---------- Marquee, burbujas, contadores ---------- */
+  const M = ["Odontología integral","•","Turnos online","•","Av. Maipú 1595","•","Urgencias","•","Toda la familia","•","4,8 ★ en Google","•"];
+  $("marq").innerHTML = [...M,...M,...M,...M].map(t=>`<span>${t}</span>`).join("");
+  if(!reduceMotion){
+    $("bubbles").innerHTML = Array.from({length:14},()=>{
+      const s = 12+Math.random()*40;
+      return `<span style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*20}s"></span>`;
+    }).join("");
+  }
+  setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=+el.dataset.count, dec=+(el.dataset.dec||0), plus=el.dataset.plus||"", t0=performance.now();
+    (function f(t){ const p=Math.min(1,(t-t0)/1500), e=1-Math.pow(1-p,3);
+      el.textContent=(target*e).toLocaleString("es-AR",{minimumFractionDigits:dec,maximumFractionDigits:dec})+(p===1?plus:"");
+      if(p<1) requestAnimationFrame(f); })(t0);
+  }), 300);
+
+  /* ---------- Reveal y scroll ---------- */
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  function onScroll(){ const h=document.documentElement.scrollHeight-innerHeight; $("progress").style.width=(scrollY/h*100)+"%"; $("nav").classList.toggle("scrolled", scrollY>20); }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+</script>
+</body>
+</html>
